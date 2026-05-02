@@ -1,0 +1,26 @@
+TABLA: alumno
+COLUMNAS:
+alum_dpi_id | nombre | direccion | telefono | edad | trabajo
+
+FILAS:
+alum_dpi_id | nombre | direccion | telefono | edad | trabajo
+1 | Juan | Zona1 | 1111 | 20 | Si
+2 | Jose | Zona2 | 2222 | 21 | No
+3 | Eric | Zona3 | 3333 | 22 | Si
+4 | Ana | Zona4 | 4444 | 19 | No
+5 | Luis | Zona5 | 5555 | 23 | Si
+6 | Karla | Zona6 | 6666 | 20 | No
+7 | Mario | Zona7 | 7777 | 24 | Si
+8 | Dani | Zona8 | 8888 | 22 | No
+9 | Sofi | Zona9 | 9999 | 21 | Si
+10 | Pablo | Zona10 | 1010 | 25 | No
+11 | Rosa | Zona11 | 1110 | 20 | Si
+12 | Leo | Zona12 | 1212 | 22 | No
+13 | Tito | Zona13 | 1313 | 23 | Si
+14 | Mia | Zona14 | 1414 | 19 | No
+15 | Nico | Zona15 | 1515 | 21 | Si
+16 | Luz | Zona16 | 1616 | 20 | No
+17 | Omar | Zona17 | 1717 | 22 | Si
+18 | Gina | Zona18 | 1818 | 23 | No
+19 | Raul | Zona19 | 1919 | 24 | Si
+20 | Ely | Zona20 | 2020 | 20 | No

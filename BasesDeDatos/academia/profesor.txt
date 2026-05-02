@@ -1,0 +1,10 @@
+TABLA: profesor
+COLUMNAS:
+profesor_id | nombre | especialidad
+
+FILAS:
+profesor_id | nombre | especialidad
+1 | Carlos | SQL
+2 | Maria | Redes
+3 | Pedro | Java
+4 | Lucia | Web

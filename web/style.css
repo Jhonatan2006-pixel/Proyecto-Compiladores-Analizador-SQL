@@ -1,0 +1,302 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+  color: #f8fafc;
+  min-height: 100vh;
+}
+
+.container {
+  width: 92%;
+  max-width: 1100px;
+  margin: 35px auto;
+  background: rgba(15, 23, 42, 0.88);
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 2rem;
+}
+
+p {
+  color: #cbd5e1;
+}
+
+.editor {
+  position: relative;
+  width: 100%;
+  min-height: 260px;
+  margin-top: 12px;
+}
+
+.editor textarea,
+.editor pre {
+  width: 100%;
+  min-height: 260px;
+  margin: 0;
+  padding: 16px;
+  border-radius: 12px;
+  font-family: Consolas, monospace;
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow: auto;
+}
+
+.editor pre {
+  position: relative;
+  z-index: 1;
+  background: #f8fafc;
+  color: #0f172a;
+  border: none;
+}
+
+.editor textarea {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  resize: vertical;
+  background: transparent;
+  color: transparent;
+  caret-color: #0f172a;
+  border: none;
+  outline: none;
+}
+
+.editor textarea::placeholder {
+  color: #64748b;
+}
+
+.file-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.file-label {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.file-label:hover {
+  opacity: 0.92;
+}
+
+#fileInput {
+  display: none;
+}
+
+#fileName {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  background: #38bdf8;
+  color: #082f49;
+}
+
+button.secondary {
+  background: #cbd5e1;
+  color: #0f172a;
+}
+
+button:hover {
+  opacity: 0.92;
+}
+
+.card {
+  margin-top: 24px;
+  background: #1e293b;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+pre#result {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  background: #0f172a;
+  padding: 16px;
+  border-radius: 10px;
+  min-height: 90px;
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background: #0f172a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th, td {
+  border: 1px solid #334155;
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 14px;
+}
+
+th {
+  background: #1d4ed8;
+  color: white;
+}
+
+td {
+  color: #e2e8f0;
+}
+
+code {
+  color: #93c5fd;
+  font-family: Consolas, monospace;
+}
+
+.ok {
+  color: #86efac;
+  font-weight: bold;
+}
+
+.error-lexico {
+  color: #fca5a5;
+  font-weight: bold;
+}
+
+.error-sintactico {
+  color: #fcd34d;
+  font-weight: bold;
+}
+
+.error-highlight {
+  background-color: rgba(255, 0, 0, 0.35);
+  border-bottom: 3px solid #dc2626;
+  border-radius: 2px;
+}
+
+.error-line-lexico {
+  background-color: rgba(255, 0, 0, 0.12);
+}
+
+.error-line-sintactico {
+  background-color: rgba(255, 255, 0, 0.18);
+}
+
+.error-marker {
+  background-color: rgba(255, 255, 0, 0.45);
+  color: #b91c1c;
+  font-weight: bold;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.hint-inline {
+  color: #b91c1c;
+  background: #fde68a;
+  font-weight: bold;
+  padding: 0 4px;
+  border-radius: 4px;
+  margin-left: 4px;
+}
+.muted {
+  color: #cbd5e1;
+}
+
+.query-result {
+  margin-top: 18px;
+  background: #0f172a;
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid #334155;
+}
+
+.query-result h3 {
+  margin: 0 0 8px 0;
+  color: #bfdbfe;
+}
+
+.table-scroll {
+  margin-top: 12px;
+  overflow: auto;
+  border-radius: 10px;
+}
+
+.data-table th {
+  background: #1f2937;
+  color: #bfdbfe;
+  text-align: center;
+}
+
+.data-table td {
+  text-align: center;
+}
+
+.data-table tbody tr:nth-child(odd) td {
+  background: #bfdbfe;
+  color: #111827;
+}
+
+.data-table tbody tr:nth-child(even) td {
+  background: #f8fafc;
+  color: #111827;
+}
+
+.success-list {
+  background: #0f172a;
+  border: 1px solid #334155;
+  padding: 12px;
+  border-radius: 10px;
+  color: #86efac;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button.success {
+  background: #22c55e;
+  color: #052e16;
+}
+
+button.warning {
+  background: #facc15;
+  color: #422006;
+}
+
+.success-list {
+  background: #052e16;
+  border: 1px solid #166534;
+  border-radius: 10px;
+  padding: 12px;
+  color: #bbf7d0;
+  margin-bottom: 12px;
+}

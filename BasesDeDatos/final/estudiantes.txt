@@ -1,0 +1,8 @@
+TABLA: estudiantes
+COLUMNAS:
+id | nombre | edad | score
+
+FILAS:
+id | nombre | edad | score
+1 | Juan | 20 | 88.00
+2 | Ana | 22 | 90.00

@@ -1,0 +1,11 @@
+TABLA: curso
+COLUMNAS:
+curso_id | titulo | programa | duracion_horas
+
+FILAS:
+curso_id | titulo | programa | duracion_horas
+1 | Bases de Datos | Sistemas | 45
+2 | Programacion | Sistemas | 60
+3 | Redes | Telecom | 40
+4 | Compiladores | Sistemas | 50
+5 | Estadistica | Ciencias | 35

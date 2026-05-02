@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analizador SQL</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Analizador SQL Simplificado</h1>
+    <p>Ingrese una o varias sentencias SQL para validar su estructura o cargue un archivo.</p>
+
+    <div class="editor">
+      <pre id="highlighted"></pre>
+      <textarea id="sqlInput" spellcheck="false" placeholder="Escribe aquí tu SQL o carga un archivo..."></textarea>
+    </div>
+
+    <div class="file-section">
+      <label for="fileInput" class="file-label">Seleccionar archivo</label>
+      <input type="file" id="fileInput" accept=".sql,.txt" />
+      <span id="fileName">Ningún archivo seleccionado</span>
+    </div>
+
+    <div class="buttons">
+      <button id="analyzeBtn">Analizar estructura</button>
+      <button id="runBtn" class="success hidden">Correr consulta</button>
+      <button id="viewErrorsBtn" class="warning hidden">Ver errores</button>
+      <button id="clearBtn" class="secondary">Limpiar</button>
+      <button id="exampleBtn" class="secondary">Cargar ejemplo</button>
+    </div>
+
+    <div class="card hidden" id="errorCard">
+      <h2>Resultado general</h2>
+      <pre id="result">Esperando análisis...</pre>
+    </div>
+
+    <div class="card">
+      <h2>Detalle del análisis</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Tipo</th>
+            <th>Línea</th>
+            <th>Columna</th>
+            <th>Error</th>
+            <th>Mensaje</th>
+            <th>Sugerencia</th>
+          </tr>
+        </thead>
+        <tbody id="errorTableBody">
+          <tr>
+            <td colspan="7">Aún no se ha realizado ningún análisis.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Resultado de Consulta</h2>
+      <div id="outputTables">
+        <p class="muted">Aquí aparecerán los resultados de las consultas SELECT.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Ejemplos de escritura correcta</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Ejemplo válido</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CREATE TABLE</td>
+            <td><code>create table estudiante (edad int, nombre varchar(50));</code></td>
+          </tr>
+          <tr>
+            <td>SELECT</td>
+            <td><code>select * from estudiantes;</code></td>
+          </tr>
+          <tr>
+            <td>SELECT con JOIN</td>
+            <td><code>select * from tabla1 a inner join tabla2 b on (a.id = b.id);</code></td>
+          </tr>
+          <tr>
+            <td>UPDATE</td>
+            <td><code>update tabla1 set campo = '123' where id = 1;</code></td>
+          </tr>
+          <tr>
+            <td>INSERT</td>
+            <td><code>insert into tabla1(campo1, campo2) values (1, 'Juan');</code></td>
+          </tr>
+          <tr>
+            <td>DELETE</td>
+            <td><code>delete from tabla1 where id = 1;</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

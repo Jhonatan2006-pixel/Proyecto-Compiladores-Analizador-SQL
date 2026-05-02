@@ -1,0 +1,10 @@
+TABLA: ed_curso
+COLUMNAS:
+ed_curso_id | curso_id | profesor_id | anio
+
+FILAS:
+ed_curso_id | curso_id | profesor_id | anio
+1 | 1 | 1 | 2026
+2 | 2 | 3 | 2026
+3 | 3 | 2 | 2026
+4 | 4 | 4 | 2026

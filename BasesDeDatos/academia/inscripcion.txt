@@ -1,0 +1,16 @@
+TABLA: inscripcion
+COLUMNAS:
+inscripcion_id | alum_dpi_id | ed_curso_id | nota
+
+FILAS:
+inscripcion_id | alum_dpi_id | ed_curso_id | nota
+1 | 1 | 1 | 90
+2 | 2 | 1 | 75
+3 | 3 | 2 | 82
+4 | 4 | 2 | 70
+5 | 5 | 3 | 88
+6 | 6 | 3 | 95
+7 | 7 | 4 | 60
+8 | 8 | 4 | 84
+9 | 9 | 1 | 91
+10 | 10 | 2 | 77

@@ -1,0 +1,9 @@
+TABLA: empresa
+COLUMNAS:
+nit | nombre | direccion
+
+FILAS:
+nit | nombre | direccion
+100 | Banco Uno | Zona1
+200 | Tech GT | Zona10
+300 | Comercial SA | Zona4

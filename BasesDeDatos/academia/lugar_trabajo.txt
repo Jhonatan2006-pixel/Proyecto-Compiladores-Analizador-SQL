@@ -1,0 +1,12 @@
+TABLA: lugar_trabajo
+COLUMNAS:
+lugar_id | alum_dpi_id | nit | puesto
+
+FILAS:
+lugar_id | alum_dpi_id | nit | puesto
+1 | 1 | 100 | Cajero
+2 | 3 | 200 | Soporte
+3 | 5 | 200 | Analista
+4 | 7 | 300 | Ventas
+5 | 9 | 100 | Asistente
+6 | 11 | 200 | Desarrollador

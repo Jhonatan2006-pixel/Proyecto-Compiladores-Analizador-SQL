@@ -1,0 +1,73 @@
+import java_cup.runtime.*;
+
+parser code {:
+    public void syntax_error(Symbol s) {
+        throw new RuntimeException("Error sintáctico en línea " + s.left + ", columna " + s.right);
+    }
+
+    public void unrecovered_syntax_error(Symbol s) {
+        throw new RuntimeException("Error sintáctico irrecuperable en línea " + s.left + ", columna " + s.right);
+    }
+:};
+
+terminal CREATE, DATABASE, TABLE, SELECT, FROM, WHERE;
+terminal UPDATE, SET, INSERT, INTO, VALUES;
+terminal JOIN, ON, AS, USE, DROP, ALTER;
+terminal PRIMARY, KEY, NOT, NULL, IDENTITY;
+terminal ORDER, BY, GROUP, HAVING, TOP, DISTINCT;
+terminal INT_TYPE, VARCHAR_TYPE, DATETIME_TYPE, DECIMAL_TYPE;
+terminal CONTEO;
+terminal AND, OR, LEFT, RIGHT, FULL, INNER, OUTER, DELETE;
+terminal IDENT, NUMBER, DECIMAL_LITERAL, STRING_LITERAL;
+terminal LPAREN, RPAREN, COMMA, SEMI, DOT, STAR, ASSIGN, OP;
+
+non terminal program, statements, statement;
+non terminal use_stmt, create_db_stmt, create_table_stmt, insert_stmt, update_stmt, delete_stmt, select_stmt;
+non terminal column_defs, column_def, data_type, opt_constraints, constraint;
+non terminal opt_column_list, column_list, value_list, value, assignments, assignment;
+non terminal select_items, select_item, function_call, qualified_ident;
+non terminal table_ref, opt_alias, opt_join, join_clause, join_type, opt_where, condition, comp_op, opt_group;
+
+start with program;
+
+program ::= statements ;
+statements ::= statements statement | statement ;
+statement ::= use_stmt SEMI | create_db_stmt SEMI | create_table_stmt SEMI | insert_stmt SEMI | update_stmt SEMI | delete_stmt SEMI | select_stmt SEMI ;
+
+use_stmt ::= USE IDENT ;
+create_db_stmt ::= CREATE DATABASE IDENT ;
+create_table_stmt ::= CREATE TABLE IDENT LPAREN column_defs RPAREN ;
+column_defs ::= column_defs COMMA column_def | column_def ;
+column_def ::= IDENT data_type opt_constraints ;
+data_type ::= INT_TYPE | DATETIME_TYPE | VARCHAR_TYPE LPAREN NUMBER RPAREN | DECIMAL_TYPE LPAREN NUMBER COMMA NUMBER RPAREN | DECIMAL_TYPE LPAREN NUMBER RPAREN | DECIMAL_TYPE ;
+opt_constraints ::= opt_constraints constraint | ;
+constraint ::= PRIMARY | KEY | NOT | NULL | IDENTITY | LPAREN NUMBER COMMA NUMBER RPAREN | LPAREN NUMBER RPAREN ;
+
+insert_stmt ::= INSERT INTO IDENT opt_column_list VALUES LPAREN value_list RPAREN ;
+opt_column_list ::= LPAREN column_list RPAREN | ;
+column_list ::= column_list COMMA qualified_ident | qualified_ident ;
+value_list ::= value_list COMMA value | value ;
+value ::= NUMBER | DECIMAL_LITERAL | STRING_LITERAL | NULL | IDENT ;
+
+update_stmt ::= UPDATE IDENT SET assignments opt_where ;
+assignments ::= assignments COMMA assignment | assignment ;
+assignment ::= qualified_ident ASSIGN value ;
+
+delete_stmt ::= DELETE FROM IDENT opt_where ;
+
+select_stmt ::= SELECT select_items FROM table_ref opt_join opt_where opt_group
+              | SELECT TOP NUMBER select_items FROM table_ref opt_join opt_where opt_group
+              | SELECT DISTINCT select_items FROM table_ref opt_join opt_where opt_group ;
+select_items ::= STAR | select_items COMMA select_item | select_item ;
+select_item ::= qualified_ident | function_call | STAR ;
+function_call ::= CONTEO LPAREN STAR RPAREN | CONTEO LPAREN qualified_ident RPAREN ;
+qualified_ident ::= IDENT | IDENT DOT IDENT ;
+table_ref ::= IDENT opt_alias ;
+opt_alias ::= IDENT | AS IDENT | ;
+opt_join ::= opt_join join_clause | ;
+join_clause ::= join_type JOIN table_ref ON LPAREN condition RPAREN | join_type JOIN table_ref ON condition ;
+join_type ::= INNER | LEFT | RIGHT | FULL | INNER OUTER | LEFT OUTER | RIGHT OUTER | FULL OUTER | ;
+opt_where ::= WHERE condition | ;
+condition ::= condition AND condition | condition OR condition | LPAREN condition RPAREN | qualified_ident comp_op value | qualified_ident comp_op qualified_ident ;
+comp_op ::= ASSIGN | OP ;
+opt_group ::= GROUP BY qualified_ident | ;
